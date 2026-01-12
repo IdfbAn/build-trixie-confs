@@ -1,0 +1,16 @@
+#
+# These things are run when a Labwc Session is started.
+#
+
+[ $(pidof pcmanfm) ] && killall -9 pcmanfm
+pcmanfm --desktop &
+waybar &
+sleep 8
+
+if [ -f /mnt/live/tmp/modules ]; then
+conky -c ~/.conkyrc-port &
+else
+conky -c ~/.conkyrc-live &
+fi
+
+volumeicon &
